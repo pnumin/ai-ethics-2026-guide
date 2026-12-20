@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>교육분야 인공지능 윤리원칙(2026) | 교수자 가이드</title>
+  <style>
+    @font-face {
+      font-family: 'BusanDandiGothicB';
+      src: url('./부산단디고딕B.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --white: #FFFFFF;
+      --off-white: #F8F9FC;
+      --purple: #583D72;
+      --purple-dark: #472F5E;
+      --yellow: #F4CF3E;
+      --magenta: #E83E7D;
+      --blue: #4DB8E5;
+      --green: #A4C639;
+      --mint: #7BD3C3;
+      --charcoal: #3D3D3D;
+      --gray: #6E6E6E;
+      --border: #E5E7EB;
+      --soft-blue: #ECF8FD;
+      --soft-magenta: #FDEDF3;
+      --soft-yellow: #FEFAE6;
+      --soft-green: #F4F9E6;
+      --soft-mint: #ECF9F6;
+      --soft-purple: #F3EFF7;
+      --shadow-card: 0 12px 30px rgba(61, 61, 61, 0.08);
+      --shadow-hover: 0 18px 38px rgba(88, 61, 114, 0.14);
+      --font-display: 'BusanDandiGothicB', 'Pretendard', 'Malgun Gothic', sans-serif;
+      --font-body: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--charcoal);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* 유틸리티 & DESIGN.md 타이포그래피 */
+    .display-font { font-family: var(--font-display); }
+    .c-blue { color: var(--blue); }
+    .c-magenta { color: var(--magenta); }
+    .c-purple { color: var(--purple); }
+    .c-yellow { color: var(--yellow); }
+    .c-green { color: var(--green); }
+    .c-mint { color: var(--mint); }
+    .c-charcoal { color: var(--charcoal); }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 플로팅 도트 */
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatDot 6s ease-in-out infinite;
+    }
+    @keyframes floatDot {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-14px) translateX(6px); }
+    }
+
+    /* 상단 네비게이션 */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-badge {
+      background: var(--magenta);
+      color: var(--white);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--soft-blue);
+      color: var(--blue);
+    }
+    .nav-links a.btn-magenta {
+      background: var(--magenta);
+      color: var(--white);
+    }
+    .nav-links a.btn-magenta:hover {
+      background: var(--magenta);
+      color: var(--white);
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .btn-magenta { background: var(--magenta); color: var(--white); }
+    .btn-blue { background: var(--blue); color: var(--white); }
+    .btn-yellow { background: var(--yellow); color: var(--charcoal); }
+    .btn-outline {
+      background: var(--white);
+      color: var(--purple);
+      border: 2px solid var(--purple);
+    }
+
+    /* 히어로 섹션 (Slide 1 오프닝 스타일) */
+    .hero {
+      position: relative;
+      padding: 72px 0 84px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .watermark {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 11vw, 9rem);
+      color: rgba(0, 0, 0, 0.035);
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--soft-magenta);
+      color: var(--magenta);
+      font-family: var(--font-display);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      color: var(--gray);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 히어로 우측 다중 원형 버블 클러스터 */
+    .bubble-cluster {
+      position: relative;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      border: 5px solid var(--white);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--font-display);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bubble:hover { transform: scale(1.08); z-index: 5; }
+    .b1 { width: 175px; height: 175px; background: var(--blue); color: #fff; top: 35px; left: 45px; font-size: 1.25rem; }
+    .b2 { width: 125px; height: 125px; background: var(--yellow); color: var(--charcoal); top: 10px; right: 55px; font-size: 1.05rem; }
+    .b3 { width: 110px; height: 110px; background: var(--mint); color: #fff; bottom: 75px; right: 30px; font-size: 0.98rem; }
+    .b4 { width: 145px; height: 145px; background: var(--green); color: #fff; bottom: 20px; left: 105px; font-size: 1.1rem; }
+
+    /* 섹션 공통 */
+    section { padding: 72px 0; position: relative; overflow: hidden; }
+    .section-header {
+      margin-bottom: 36px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 10px;
+    }
+    .section-desc { color: var(--gray); font-size: 1.02rem; }
+
+    /* 모션그래픽 MP4 플레이어 섹션 */
+    .video-section {
+      background: var(--purple);
+      color: var(--white);
+    }
+    .video-section .section-desc { color: #E2D9EC; }
+    .video-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .video-card {
+      background: var(--white);
+      padding: 14px;
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+    .video-card video {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      background: #111;
+    }
+    .chapter-panel {
+      background: var(--purple-dark);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .chapter-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--yellow);
+      margin-bottom: 14px;
+    }
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chapter-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      transition: all 0.2s;
+    }
+    .chapter-btn:hover, .chapter-btn.active {
+      background: var(--magenta);
+      border-color: var(--magenta);
+      transform: translateX(4px);
+    }
+    .chapter-time {
+      font-family: var(--font-display);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    /* 핵심 개념 & 3대 핵심가치 (5:5 분할 카드) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .floating-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .floating-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .mini-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--off-white);
+      margin-top: 14px;
+    }
+    .num-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      color: #fff;
+      font-family: var(--font-display);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 9대 기본원칙 인터랙티브 탐색기 */
+    .principles-section {
+      background: var(--off-white);
+    }
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--gray);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+    .principles-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .p-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .p-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 18px;
+      border: 2px solid transparent;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .p-card:hover { transform: translateY(-3px); }
+    .p-card.selected {
+      border-color: var(--magenta);
+      background: var(--soft-magenta);
+    }
+    .p-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .p-dot-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .p-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+    }
+    .p-card p {
+      font-size: 0.86rem;
+      color: var(--gray);
+      line-height: 1.45;
+    }
+
+    /* 상세 패널 */
+    .p-detail {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      border-top: 6px solid var(--magenta);
+      position: sticky;
+      top: 84px;
+    }
+    .p-detail-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .p-detail h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+    .p-detail-q {
+      background: var(--soft-yellow);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+      color: var(--charcoal);
+    }
+    .p-sub-item {
+      margin-bottom: 14px;
+      padding-left: 12px;
+      border-left: 3px solid var(--blue);
+    }
+    .p-sub-item strong { display: block; font-size: 0.95rem; margin-bottom: 3px; }
+    .p-sub-item span { font-size: 0.9rem; color: var(--gray); }
+    .p-caution {
+      margin-top: 16px;
+      background: var(--soft-magenta);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--charcoal);
+    }
+
+    /* 인터랙티브 체크리스트 */
+    .checklist-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: var(--soft-blue);
+      padding: 20px 24px;
+      border-radius: 18px;
+      margin-bottom: 24px;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 240px;
+    }
+    .progress-track {
+      height: 14px;
+      background: var(--white);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--magenta));
+      border-radius: 9999px;
+      transition: width 0.35s ease;
+    }
+    .stage-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .stage-tab {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .stage-tab.active {
+      background: var(--purple);
+      color: var(--white);
+      border-color: var(--purple);
+    }
+    .check-list-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .check-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .check-item:hover { border-color: var(--blue); }
+    .check-item.checked {
+      background: var(--soft-mint);
+      border-color: var(--mint);
+    }
+    .check-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 900;
+      color: #fff;
+      background: #fff;
+      margin-top: 2px;
+    }
+    .check-item.checked .check-box {
+      background: var(--mint);
+      border-color: var(--mint);
+    }
+    .check-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: var(--off-white);
+      color: var(--purple);
+      margin-top: 6px;
+    }
+
+    /* 협력 주체 폴라로이드/카드 섹션 */
+    .partners-section {
+      background: linear-gradient(180deg, var(--white) 0%, var(--soft-mint) 100%);
+    }
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .polaroid-card {
+      background: var(--white);
+      padding: 14px 14px 20px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s;
+    }
+    .polaroid-card:nth-child(odd) { transform: rotate(-1.5deg); }
+    .polaroid-card:nth-child(even) { transform: rotate(1.5deg); }
+    .polaroid-card:hover { transform: rotate(0deg) translateY(-6px); }
+    .polaroid-head {
+      padding: 18px 14px;
+      border-radius: 12px;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+    }
+    .polaroid-card ul {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+    .polaroid-card li {
+      margin-bottom: 8px;
+      padding-left: 14px;
+      position: relative;
+    }
+    .polaroid-card li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--magenta);
+      font-weight: bold;
+    }
+
+    /* 푸터 */
+    footer {
+      background: var(--charcoal);
+      color: #D1D5DB;
+      padding: 28px 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .video-layout, .split-grid, .principles-layout { grid-template-columns: 1fr; }
+      .p-grid { grid-template-columns: repeat(2, 1fr); }
+      .check-list-grid, .partners-grid { grid-template-columns: 1fr; }
+      .bubble-cluster { height: 280px; }
+    }
+    @media (max-width: 560px) {
+      .p-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">AI</span>
+        <span><span class="c-blue">교육분야</span> <span class="c-magenta">윤리원칙</span> <span class="c-charcoal">교수자 가이드</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#video">모션그래픽</a>
+        <a href="#values">핵심가치</a>
+        <a href="#principles">9대 원칙</a>
+        <a href="#checklist">체크리스트</a>
+        <a href="#partners">협력 포인트</a>
+        <a href="#resources">자료실</a>
+        <a href="./교육분야_인공지능_윤리원칙(2026)_교수자_정리.pptx" download class="btn-pill btn-magenta" style="padding:7px 16px; font-size:0.86rem;">
+          ⬇ PPTX 다운로드
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 히어로 섹션 -->
+  <header id="top" class="hero">
+    <div class="watermark" style="top: 10px; right: 20px;">AI ETHICS 2026</div>
+    <div class="dot" style="width:22px; height:22px; background:var(--blue); top:70px; left:6%;"></div>
+    <div class="dot" style="width:16px; height:16px; background:var(--magenta); bottom:60px; left:42%; animation-delay:1.2s;"></div>
+    <div class="dot" style="width:20px; height:20px; background:var(--yellow); top:110px; right:8%; animation-delay:2.1s;"></div>
+
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">「교육분야 인공지능 윤리원칙(2026) 시안」 교수자 핵심 정리</span>
+        <h1>
+          <span class="c-blue">교수·학습의 진정성</span>을 지키는<br />
+          <span class="c-magenta">AI 활용 교육</span> 가이드
+        </h1>
+        <p>
+          법적 구속력이 없는 자율 규범으로서, 유·초·중등부터 고등·평생교육까지 수업 설계·평가·상담·행정 전반에서 교수자가 실천할 <strong>3대 핵심가치, 9대 기본원칙, 4단계 체크리스트</strong>를 한눈에 확인하세요.
+        </p>
+        <div class="hero-actions">
+          <a href="./교육분야_인공지능_윤리원칙(2026)_교수자_정리.pptx" download class="btn-pill btn-magenta">
+            ⬇ 강의용 PPTX 다운로드
+          </a>
+          <a href="#video" class="btn-pill btn-blue">
+            ▶ 모션그래픽 영상 보기
+          </a>
+          <a href="./가정통신문_교육분야_인공지능_윤리원칙_안내_v2.hwpx" download class="btn-pill btn-outline">
+            📄 가정통신문 HWPX
+          </a>
+        </div>
+      </div>
+
+      <div class="bubble-cluster" aria-label="핵심 키워드">
+        <a href="#values" class="bubble b1" style="text-decoration:none;">교수·학습<br/>진정성</a>
+        <a href="#principles" class="bubble b2" style="text-decoration:none;">평가<br/>공정성</a>
+        <a href="#principles" class="bubble b3" style="text-decoration:none;">안전·신뢰</a>
+        <a href="#checklist" class="bubble b4" style="text-decoration:none;">인간중심<br/>주체성</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MP4 모션그래픽 재생 섹션 -->
+  <section id="video" class="video-section">
+    <div class="watermark" style="top: 10px; left: 20px; color: rgba(255,255,255,0.05);">MOTION GRAPHIC</div>
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span style="color:#fff;">핵심 요약 </span><span class="c-yellow">모션그래픽</span></h2>
+        <p class="section-desc">한국어 내레이션과 배경음악이 포함된 1분 21초 핵심 요약 영상을 바로 재생하고, 원하는 장면으로 이동해 보세요.</p>
+      </div>
+
+      <div class="video-layout">
+        <div class="video-card">
+          <video id="motionVideo" controls preload="auto">
+            <source src="./교육분야_인공지능_윤리원칙(2026)_모션그래픽.mp4" type="video/mp4" />
+            브라우저가 HTML5 비디오를 지원하지 않습니다.
+          </video>
+        </div>
+
+        <div class="chapter-panel">
+          <h3>🎬 장면별 바로가기 (Chapter Jump)</h3>
+          <div class="chapter-list" id="chapterList">
+            <button class="chapter-btn active" data-time="0"><span class="chapter-time">00:00</span> 1. 오프닝 — 달라지는 교실</button>
+            <button class="chapter-btn" data-time="11.83"><span class="chapter-time">00:12</span> 2. 3대 핵심가치 &amp; 진정성</button>
+            <button class="chapter-btn" data-time="25.43"><span class="chapter-time">00:25</span> 3. 수업·평가: 주체성·공정·포용</button>
+            <button class="chapter-btn" data-time="38.10"><span class="chapter-time">00:38</span> 4. 절대 주의: 프라이버시·권리보호</button>
+            <button class="chapter-btn" data-time="50.41"><span class="chapter-time">00:50</span> 5. 교실의 약속: 투명·안전·신뢰</button>
+            <button class="chapter-btn" data-time="61.35"><span class="chapter-time">01:01</span> 6. 책임성 &amp; 교육공동체 협력</button>
+            <button class="chapter-btn" data-time="70.49"><span class="chapter-time">01:10</span> 7. 클로징 — 배움의 중심엔 사람</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 핵심 개념 & 3대 핵심가치 -->
+  <section id="values">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="c-charcoal">교육의 본질과 </span><span class="c-magenta">3대 핵심가치</span></h2>
+        <p class="section-desc">AI의 생애주기(기획~종료) 전반에서 교육공동체가 지향해야 할 근본적 방향입니다.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="floating-card">
+          <h3 class="display-font" style="font-size:1.35rem; margin-bottom:8px;">
+            <span class="c-blue">핵심 개념</span> : 교수·학습의 진정성
+          </h3>
+          <p style="color:var(--gray); font-size:0.95rem;">
+            AI를 활용하더라도 활동이 형식적 수행이나 단순 결과물 산출에 그치지 않고, 교육 본연의 목적에 부합하는 실질적 과정이어야 합니다.
+          </p>
+          <div class="mini-item">
+            <div class="num-badge" style="background:var(--blue);">01</div>
+            <div><strong>실제 사고와 탐구</strong><br/><span style="color:var(--gray); font-size:0.9rem;">학습자가 스스로 사고하고 탐구하며 지식과 역량을 형성</span></div>
+          </div>
+          <div class="mini-item">
+            <div class="num-badge" style="background:var(--green);">02</div>
+            <div><strong>이해와 성장의 반영</strong><br/><span style="color:var(--gray); font-size:0.9rem;">학습의 과정과 결과가 학습자 본인의 이해와 성장을 반영</span></div>
+          </div>
+          <div class="mini-item">
+            <div class="num-badge" style="background:var(--magenta);">03</div>
+            <div><strong>실제 역량 기반 평가</strong><br/><span style="color:var(--gray); font-size:0.9rem;">평가 결과가 AI 산출물이 아닌 학습자의 실제 역량을 반영</span></div>
+          </div>
+        </div>
+
+        <div class="floating-card" style="background:var(--soft-purple); border-color:transparent;">
+          <h3 class="display-font" style="font-size:1.35rem; margin-bottom:8px;">
+            <span class="c-purple">3대 핵심가치</span> (지향점)
+          </h3>
+          <p style="color:var(--gray); font-size:0.95rem;">
+            가치나 원칙 간 충돌 시 일률적 우선순위 대신 교육적 목적·권리·위험을 검토해 균형적 대안을 모색합니다.
+          </p>
+          <div class="mini-item" style="background:var(--white);">
+            <div class="num-badge" style="background:var(--yellow); color:var(--charcoal);">1</div>
+            <div><strong>인간중심성 (Human-centeredness)</strong><br/><span style="color:var(--gray); font-size:0.9rem;">AI는 학습자의 주체적 배움과 교수자의 전문적·교육적 판단을 대체가 아닌 지원</span></div>
+          </div>
+          <div class="mini-item" style="background:var(--white);">
+            <div class="num-badge" style="background:var(--blue);">2</div>
+            <div><strong>교육의 공공선 (Common Good)</strong><br/><span style="color:var(--gray); font-size:0.9rem;">교육 기회 확대, 교육격차 완화, 교육의 질 및 교육공동체 신뢰 증진</span></div>
+          </div>
+          <div class="mini-item" style="background:var(--white);">
+            <div class="num-badge" style="background:var(--mint); color:var(--charcoal);">3</div>
+            <div><strong>교육의 지속가능성 (Sustainability)</strong><br/><span style="color:var(--gray); font-size:0.9rem;">세대·생애 전반의 배움 보장 및 미래 세대의 사회·자연환경 책임의식 함양</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9대 기본원칙 인터랙티브 탐색기 -->
+  <section id="principles" class="principles-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="c-blue">9대 기본원칙</span> <span class="c-charcoal">교수자 실천 가이드</span></h2>
+        <p class="section-desc">카드를 클릭하면 해당 원칙의 세부 역할과 현장 유의사항을 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="filter-bar" id="principleFilters">
+        <button class="filter-btn active" data-filter="all">전체 보기 (9)</button>
+        <button class="filter-btn" data-filter="teaching">수업·평가 중심</button>
+        <button class="filter-btn" data-filter="protect">보호·권리·안전</button>
+        <button class="filter-btn" data-filter="operation">운영·책임·투명</button>
+      </div>
+
+      <div class="principles-layout">
+        <div class="p-grid" id="pGrid"></div>
+        <div class="p-detail" id="pDetail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4단계 인터랙티브 체크리스트 -->
+  <section id="checklist">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="c-magenta">교수자 실무</span> <span class="c-charcoal">자가 점검 체크리스트</span></h2>
+        <p class="section-desc">항목을 클릭해 수업 전후 준비 상태를 직접 점검해 보세요. 체크 상태는 브라우저에 자동 저장됩니다.</p>
+      </div>
+
+      <div class="checklist-header-bar">
+        <div class="progress-wrap">
+          <div style="display:flex; justify-content:space-between; font-weight:700;">
+            <span>실천 준비도</span>
+            <span id="progressText" class="c-magenta">0 / 15 완료 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <button id="resetChecklist" class="btn-pill btn-outline" style="padding:8px 16px; font-size:0.85rem;">↺ 초기화</button>
+      </div>
+
+      <div class="stage-tabs" id="stageTabs">
+        <button class="stage-tab active" data-stage="all">전체 단계 (15)</button>
+        <button class="stage-tab" data-stage="1">1단계: 수업·과제 설계</button>
+        <button class="stage-tab" data-stage="2">2단계: 도구 선정·입력</button>
+        <button class="stage-tab" data-stage="3">3단계: 수업 운영·지도</button>
+        <button class="stage-tab" data-stage="4">4단계: 평가·이의제기</button>
+      </div>
+
+      <div class="check-list-grid" id="checklistGrid"></div>
+    </div>
+  </section>
+
+  <!-- 타 주체와의 협력 포인트 -->
+  <section id="partners" class="partners-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="c-purple">교육공동체 협력 포인트</span> <span class="c-charcoal">— 혼자 떠안지 않고 함께 실천하기</span></h2>
+        <p class="section-desc">교수자 개인의 권한을 넘어서는 기술적·제도적 사안은 기관 및 각 주체와 연계하여 해결합니다.</p>
+      </div>
+
+      <div class="partners-grid">
+        <div class="polaroid-card">
+          <div class="polaroid-head" style="background:var(--purple);">교육기관<br/><small style="font-weight:400;">학교 · 대학 · 교육청</small></div>
+          <ul>
+            <li>기술적 검증, 보안 점검, 예산·기기 지원 요청</li>
+            <li>사람에 의한 재검토·이의제기·피해 구제 절차 연계</li>
+            <li>허위·조작정보, 사칭, 오남용 사고 공동 대응</li>
+          </ul>
+        </div>
+        <div class="polaroid-card">
+          <div class="polaroid-head" style="background:var(--blue);">학습자<br/><small style="font-weight:400;">주체적 참여자</small></div>
+          <ul>
+            <li>AI 활용 목적·허용 범위 및 출처 표시 기준 준수</li>
+            <li>AI 결과를 교재·원자료와 비교·검토해 스스로 판단</li>
+            <li>타인의 개인정보·저작권 존중 및 오류 제보</li>
+          </ul>
+        </div>
+        <div class="polaroid-card">
+          <div class="polaroid-head" style="background:var(--magenta);">학부모<br/><small style="font-weight:400;">유·초·중등 한정</small></div>
+          <ul>
+            <li>가정 내 AI 과의존 예방, 안전 설정, 유료 서비스 인식 지도</li>
+            <li>AI 진단·추천을 확정적 판단으로 보지 않고 교사 의견 함께 고려</li>
+          </ul>
+        </div>
+        <div class="polaroid-card">
+          <div class="polaroid-head" style="background:var(--green);">공급자<br/><small style="font-weight:400;">에듀테크 기업 등</small></div>
+          <ul>
+            <li>교육기관을 통해 도구 한계, 데이터·재학습 조건 공개 요구</li>
+            <li>접근성 기능, 오류 수정 및 신속한 기술 지원 요구</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 관련 자료실 (전체 다운로드) -->
+  <section id="resources" style="background:var(--white); border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="c-blue">관련 자료실</span> <span class="c-charcoal">(전체 다운로드)</span></h2>
+        <p class="section-desc">특강·수업·가정통신문 발송 및 원본 문서 확인을 위한 모든 자료를 다운로드할 수 있습니다.</p>
+      </div>
+      <div class="check-list-grid">
+        <a href="./교육분야_인공지능_윤리원칙(2026)_교수자_정리.pptx" download class="check-item" style="text-decoration:none; color:inherit;">
+          <div class="num-badge" style="background:var(--magenta);">PPT</div>
+          <div>
+            <strong>교수자 핵심 정리 프레젠테이션 (.pptx)</strong>
+            <p style="font-size:0.88rem; color:var(--gray); margin-top:4px;">부산단디고딕B 폰트 및 13슬라이드 강의용 자료</p>
+          </div>
+        </a>
+        <a href="./교육분야_인공지능_윤리원칙(2026)_모션그래픽.mp4" download class="check-item" style="text-decoration:none; color:inherit;">
+          <div class="num-badge" style="background:var(--purple);">MP4</div>
+          <div>
+            <strong>핵심 요약 모션그래픽 영상 (.mp4)</strong>
+            <p style="font-size:0.88rem; color:var(--gray); margin-top:4px;">한국어 내레이션 및 BGM 포함 Full HD 영상 (1분 21초)</p>
+          </div>
+        </a>
+        <a href="./가정통신문_교육분야_인공지능_윤리원칙_안내_v2.hwpx" download class="check-item" style="text-decoration:none; color:inherit;">
+          <div class="num-badge" style="background:var(--blue);">HWPX</div>
+          <div>
+            <strong>학부모 안내 가정통신문 (.hwpx)</strong>
+            <p style="font-size:0.88rem; color:var(--gray); margin-top:4px;">경혜여자고등학교 양식 · 학부모 관점 1페이지 안내문</p>
+          </div>
+        </a>
+        <a href="./교육분야_인공지능_윤리원칙(2026)_교수자_정리.md" download class="check-item" style="text-decoration:none; color:inherit;">
+          <div class="num-badge" style="background:var(--green);">MD</div>
+          <div>
+            <strong>교수자 관점 전체 정리 문서 (.md)</strong>
+            <p style="font-size:0.88rem; color:var(--gray); margin-top:4px;">3대 핵심가치, 9대 원칙, 4단계 체크리스트 원문 요약</p>
+          </div>
+        </a>
+        <a href="./docs/교육분야_인공지능_윤리원칙(2026)_시안.pdf" download class="check-item" style="text-decoration:none; color:inherit;">
+          <div class="num-badge" style="background:var(--yellow); color:var(--charcoal);">PDF</div>
+          <div>
+            <strong>[원문] 교육분야 인공지능 윤리원칙(2026) 시안 (.pdf)</strong>
+            <p style="font-size:0.88rem; color:var(--gray); margin-top:4px;">교육부 발표 원문 전체 (39쪽)</p>
+          </div>
+        </a>
+        <a href="./docs/교육부_보도자료_교육분야_인공지능_윤리원칙_개정안_시안.hwpx" download class="check-item" style="text-decoration:none; color:inherit;">
+          <div class="num-badge" style="background:var(--mint); color:var(--charcoal);">보도</div>
+          <div>
+            <strong>[원문] 교육부 조간보도자료 (.hwpx)</strong>
+            <p style="font-size:0.88rem; color:var(--gray); margin-top:4px;">교육분야 인공지능 윤리원칙 개정안 시안 발표 보도자료</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>교육분야 인공지능 윤리원칙(2026) 시안</strong> 기반 교수자 가이드</div>
+      <div>문의 및 자료: <a href="./교육분야_인공지능_윤리원칙(2026)_교수자_정리.pptx" download style="color:var(--yellow);">PPTX 다운로드</a> · <a href="./가정통신문_교육분야_인공지능_윤리원칙_안내_v2.hwpx" download style="color:var(--mint);">가정통신문 HWPX</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. 9대 기본원칙 데이터
+    const PRINCIPLES = [
+      {
+        num: "01", title: "인간의 주체성", eng: "Human Agency", color: "var(--blue)", cat: "teaching",
+        q: "AI는 학습자의 주체성과 교수자의 교육적 판단을 존중하고 지원하는가?",
+        subs: [
+          ["① 주체적 배움과 판단", "교육목표에 따라 AI 활용 여부와 방법을 결정하고 질문·탐구·비판적 사고 활동을 설계합니다."],
+          ["② 인간의 감독과 개입", "AI의 평가·피드백 결과를 검토해 필요 시 수정·중단하며, 중대 결정은 사람이 최종 판단합니다."],
+          ["③ 과의존 방지와 상호작용", "AI 없이 수행할 기초학습(읽기·쓰기·문제해결)과 인간적 상호작용 기회를 보장합니다."]
+        ],
+        caution: "과의존은 과제 설계에서도 발생합니다. 대화형 AI가 사람 간 관계나 전문 지원을 과도하게 대체하지 않도록 배분하세요."
+      },
+      {
+        num: "02", title: "프라이버시 보호", eng: "Privacy Protection", color: "var(--mint)", cat: "protect",
+        q: "AI 활용 과정에서 개인정보와 사생활이 적절하게 보호되는가?",
+        subs: [
+          ["① 사생활 침해 방지", "표정·시선·접속 기록 등만으로 학습 태도나 정서 상태를 단정하지 않습니다."],
+          ["② 개인정보 보호", "AI에 자료 입력 전 불필요한 개인정보를 제거하고 외부 저장·재학습 여부를 확인합니다."],
+          ["③ 자기결정권 보장", "개인정보 처리 목적과 권리 행사 방법을 학습자 눈높이에 맞게 안내합니다."]
+        ],
+        caution: "이름을 제거해도 다른 정보와 결합 시 개인이 식별될 수 있습니다. 상담·장애·건강 정보 전체 입력을 피하세요."
+      },
+      {
+        num: "03", title: "권리보호", eng: "Protection of Rights", color: "var(--purple)", cat: "protect",
+        q: "교육 주체의 권리가 보장되고, 권리 침해 시 이의제기와 구제가 가능한가?",
+        subs: [
+          ["① 권리 존중·침해 예방", "AI 분류·추천만으로 학습자를 낙인찍거나 학습 기회를 차단하지 않으며 저작권을 확인합니다."],
+          ["② 절차적 권리 보장", "중요한 교육적 판단에 대해 학습자의 의견 제시·설명 요청·사람에 의한 재검토를 보장합니다."],
+          ["③ 권리 행사 보호·구제", "이의제기를 이유로 불이익을 주지 않으며 교육 목표 달성을 위한 합리적 대안을 검토합니다."]
+        ],
+        caution: "부정행위 탐지·평가를 AI 판별프로그램의 추정만으로 확정하지 마세요. 당사자 설명과 실제 수행 자료를 종합 검토해야 합니다."
+      },
+      {
+        num: "04", title: "공정성", eng: "Fairness", color: "var(--magenta)", cat: "teaching",
+        q: "AI가 교육적 판단과 결과에서 부당한 편향이나 차별을 발생시키지 않는가?",
+        subs: [
+          ["① 편향과 차별 방지", "언어 표현, 문화적 배경, 장애 특성, 과거 성적 등으로 특정 집단에 불리하게 작용하는지 확인합니다."],
+          ["② 평가·판단의 공정성", "AI 추천을 그대로 수용하지 않고 학습자의 실제 수행과 다양한 증거를 함께 검토합니다."],
+          ["③ 불공정 결과 시정", "편향이나 불공정한 결과가 발견되면 즉시 시정하고 평가·지도 방식을 개선합니다."]
+        ],
+        caution: "공정성은 기계적 동일 결과가 아니라 학습자 특성과 교육적 맥락을 고려한 합리적·정당한 기준 적용을 의미합니다."
+      },
+      {
+        num: "05", title: "포용성", eng: "Inclusiveness", color: "var(--green)", cat: "teaching",
+        q: "다양한 특성과 환경을 가진 모든 학습자가 AI의 교육적 혜택과 기회에 참여할 수 있는가?",
+        subs: [
+          ["① 접근성·참여 기회", "학습자의 기기·통신·경제적 여건 및 장애·언어 요구를 고려해 활동을 설계합니다."],
+          ["② 다양한 학습자 지원", "특정 유료 서비스나 고가 기능을 사실상 필수로 요구하지 않고 대체 학습 방법을 제공합니다."],
+          ["③ 혜택 공유·격차 완화", "다양한 학습자가 참여할 수 있게 자료를 조정하고 유용한 활용 경험을 공유합니다."]
+        ],
+        caution: "AI 활용 여부나 유료 서비스 이용 능력이 학습과 평가에서 부당한 유불리로 이어지지 않도록 반드시 대체 경로를 마련하세요."
+      },
+      {
+        num: "06", title: "책임성", eng: "Accountability", color: "var(--yellow)", cat: "operation",
+        q: "AI의 개발·도입·활용에 대한 역할과 책임이 명확하며 문제 시 책임 있게 대응하는가?",
+        subs: [
+          ["① 역할·책임 명확화", "AI 활용 교육자료와 평가 결과를 검토하고 교수자 자신의 교육적 판단에 책임을 집니다."],
+          ["② 오류·피해 정정·보완", "오류나 피해 발생 시 결과 사용을 재검토하고 필요한 정정·보완 조치를 수행합니다."],
+          ["③ 기관 지원 요청", "교수자 개인 권한으로 해결 어려운 기술적·제도적 문제는 교육기관에 지원을 요청합니다."]
+        ],
+        caution: "‘AI가 그렇게 판단했다’로 책임을 전가할 수 없으며, 동시에 기관·공급자의 관리 책임을 개별 교수자가 떠안지 않아야 합니다."
+      },
+      {
+        num: "07", title: "안전성", eng: "Safety", color: "var(--magenta)", cat: "protect",
+        q: "AI 활용으로 인한 신체적·정신적·사회적 위해를 예방하고 있는가?",
+        subs: [
+          ["① 신체적·정신적 안전", "실험·실습, 건강·정서 활동 안내를 학습자 특성에 맞게 검토하고 정서적 과의존을 경계합니다."],
+          ["② 위험 수준별 보호", "연령·특성과 활동 위험 수준(문장 다듬기 vs 실습 장비 제어 등)에 맞는 도구를 사용합니다."],
+          ["③ 사회적 위험 예방", "허위·조작정보, 사칭, 괴롭힘, 비동의 합성물 등 위험 사례 발견 시 즉각 대응·보호합니다."]
+        ],
+        caution: "학령이 낮은 학습자는 악용 인식이 부족해 무의식중에 가해자가 될 수 있으므로 사전 예방 지도가 중요합니다."
+      },
+      {
+        num: "08", title: "신뢰성", eng: "Reliability", color: "var(--blue)", cat: "operation",
+        q: "AI가 교육적 목적과 활용 환경에 맞게 안정적이고 일관되게 작동하는가?",
+        subs: [
+          ["① 목적 적합 성능", "AI의 정확성과 설명 수준이 교육목표·학습자 특성에 적합한지 확인합니다."],
+          ["② 허용 권한 내 작동", "자료 접근·실행 권한을 확인해 승인 없는 성적 변경이나 상담 기록 유출을 방지합니다."],
+          ["③ 지속 점검·대체 활동", "반복 오류·성능 변화를 점검하고 시스템 장애에 대비한 대체 학습활동을 마련합니다."]
+        ],
+        caution: "모델 업데이트나 환경 변화로 성능이 달라질 수 있으므로, 서비스 이용 불가 상황에서도 수업이 이어지게 준비하세요."
+      },
+      {
+        num: "09", title: "투명성", eng: "Transparency", color: "var(--mint)", cat: "operation",
+        q: "AI 활용 사실과 범위, 판단 근거 및 한계를 이해관계자에게 충분히 알리고 있는가?",
+        subs: [
+          ["① 활용 정보 제공", "교수·학습과 평가에서 AI를 활용하는 목적과 허용 범위를 사전에 안내합니다."],
+          ["② 근거와 한계 설명", "중요한 교육적 판단 시 확인 가능한 근거와 한계를 설명합니다."],
+          ["③ 활용·기여 표시", "과제별 표시 방법을 안내하고 교수자가 제작한 교육자료에도 활용 사실을 밝힙니다."]
+        ],
+        caution: "AI가 사후에 생성한 설명을 실제 판단 근거로 단정하지 마세요. 또한 활용 표시만으로 결과물 검증 책임이 면제되지 않습니다."
+      }
+    ];
+
+    const pGrid = document.getElementById("pGrid");
+    const pDetail = document.getElementById("pDetail");
+    let currentFilter = "all";
+    let selectedNum = "01";
+
+    function renderPrinciples() {
+      const list = PRINCIPLES.filter(p => currentFilter === "all" || p.cat === currentFilter);
+      if (!list.some(p => p.num === selectedNum) && list.length > 0) {
+        selectedNum = list[0].num;
+      }
+      pGrid.innerHTML = list.map(p => `
+        <div class="p-card ${p.num === selectedNum ? "selected" : ""}" data-num="${p.num}">
+          <div class="p-card-top">
+            <span class="p-dot-num" style="background:${p.color}; color:${p.num==='06'?'#3D3D3D':'#fff'}">${p.num}</span>
+            <h4>${p.title}</h4>
+          </div>
+          <p>${p.q}</p>
+        </div>
+      `).join("");
+
+      const sel = PRINCIPLES.find(p => p.num === selectedNum);
+      if (sel) {
+        pDetail.style.borderTopColor = sel.color;
+        pDetail.innerHTML = `
+          <span class="p-detail-badge" style="background:${sel.color}; color:${sel.num==='06'?'#3D3D3D':'#fff'}">원칙 ${sel.num} · ${sel.eng}</span>
+          <h3>${sel.title}</h3>
+          <div class="p-detail-q">❓ ${sel.q}</div>
+          ${sel.subs.map(([st, sd]) => `
+            <div class="p-sub-item" style="border-left-color:${sel.color}">
+              <strong>${st}</strong>
+              <span>${sd}</span>
+            </div>
+          `).join("")}
+          <div class="p-caution"><strong>💡 현장 유의사항:</strong> ${sel.caution}</div>
+        `;
+      }
+
+      document.querySelectorAll(".p-card").forEach(el => {
+        el.addEventListener("click", () => {
+          selectedNum = el.dataset.num;
+          renderPrinciples();
+        });
+      });
+    }
+
+    document.querySelectorAll("#principleFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#principleFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderPrinciples();
+      });
+    });
+    renderPrinciples();
+
+    // 2. 4단계 체크리스트 데이터
+    const CHECKLIST = [
+      { id: "c1", stage: "1", title: "목적 적합성", desc: "AI 사용 활동과 AI 없이 기초역량(읽기·쓰기·탐구)을 기르는 활동이 균형 있게 설계되었는가?", tag: "인간의 주체성" },
+      { id: "c2", stage: "1", title: "형평성·접근성", desc: "기기·통신·경제 여건 및 장애·언어 특성을 고려해 유료 서비스 필수 요구 없이 대체 경로를 마련했는가?", tag: "포용성" },
+      { id: "c3", stage: "1", title: "사전 안내 및 표시 기준", desc: "수업·과제별 AI 활용 목적, 허용 범위, 활용 사실 표시 방법을 사전에 안내했는가?", tag: "투명성" },
+      { id: "c4", stage: "1", title: "대체 활동 준비", desc: "AI 서비스 장애나 접속 불가 상황에 대비한 대체 학습활동을 준비했는가?", tag: "신뢰성" },
+      { id: "c5", stage: "2", title: "개인정보 비식별화", desc: "AI 도구에 수업·상담·학생 자료를 입력하기 전 불필요한 개인정보를 제거했는가?", tag: "프라이버시 보호" },
+      { id: "c6", stage: "2", title: "권한 및 안전성 확인", desc: "학습자 연령과 활동 위험 수준(실험·실습 등)에 적합하고 접근·실행 권한이 과도하지 않은지 확인했는가?", tag: "안전성·신뢰성" },
+      { id: "c7", stage: "2", title: "저작권 확인", desc: "교육자료나 학습자 창작물을 AI에 활용할 때 이용 권한과 조건을 확인했는가?", tag: "권리보호" },
+      { id: "c8", stage: "2", title: "교수자 자료 출처 표시", desc: "교수자가 AI를 활용해 제작한 수업자료에도 필요한 수준으로 AI 활용 사실을 밝혔는가?", tag: "투명성" },
+      { id: "c9", stage: "3", title: "부당한 감시 지양", desc: "AI가 수집한 표정·시선·접속 기록만으로 학습 태도나 정서 상태를 단정하지 않고 있는가?", tag: "프라이버시 보호" },
+      { id: "c10", stage: "3", title: "비판적 검토 유도", desc: "학습자가 AI 결과를 그대로 수용하지 않고 교재·원자료와 비교·검토하며 스스로 설명하도록 지도하는가?", tag: "주체성·신뢰성" },
+      { id: "c11", stage: "3", title: "위험 예방 지도", desc: "허위·조작정보, 사칭, 비동의 합성물, 정서적 과의존 위험을 안내하고 이상 징후 시 보호조치를 취하는가?", tag: "안전성" },
+      { id: "c12", stage: "4", title: "최종 판단의 인간 주체성", desc: "AI의 평가·추천 결과를 그대로 확정하지 않고 학습자의 실제 수행과 다양한 근거를 함께 검토했는가?", tag: "주체성·공정성" },
+      { id: "c13", stage: "4", title: "편향 점검", desc: "AI의 평가·추천이 특정 학습자 집단에 불리하게 작용하지 않는지 확인했는가?", tag: "공정성" },
+      { id: "c14", stage: "4", title: "AI 탐지 결과 신중 활용", desc: "표절·부정행위 탐지 시 AI 판별프로그램 결과만으로 단정하지 않고 당사자 설명과 실제 자료를 검토했는가?", tag: "권리보호" },
+      { id: "c15", stage: "4", title: "이의제기 및 구제 보장", desc: "학습자의 이의제기를 이유로 불이익을 주지 않고, 오류 발견 시 정정·보완 조치를 취했는가?", tag: "권리보호·책임성" }
+    ];
+
+    const STORAGE_KEY = "ai_ethics_2026_checklist";
+    let checkedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let currentStage = "all";
+    const checklistGrid = document.getElementById("checklistGrid");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+
+    function updateProgress() {
+      const done = checkedSet.size;
+      const total = CHECKLIST.length;
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `${done} / ${total} 완료 (${pct}%)`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function renderChecklist() {
+      const items = CHECKLIST.filter(c => currentStage === "all" || c.stage === currentStage);
+      checklistGrid.innerHTML = items.map(c => {
+        const isChecked = checkedSet.has(c.id);
+        return `
+          <div class="check-item ${isChecked ? "checked" : ""}" data-id="${c.id}">
+            <div class="check-box">${isChecked ? "✓" : ""}</div>
+            <div>
+              <strong>${c.title}</strong>
+              <p style="font-size:0.9rem; color:var(--gray); margin-top:4px;">${c.desc}</p>
+              <span class="check-tag">${c.stage}단계 · ${c.tag}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".check-item").forEach(el => {
+        el.addEventListener("click", () => {
+          const id = el.dataset.id;
+          if (checkedSet.has(id)) checkedSet.delete(id);
+          else checkedSet.add(id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedSet]));
+          renderChecklist();
+          updateProgress();
+        });
+      });
+      updateProgress();
+    }
+
+    document.querySelectorAll("#stageTabs .stage-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#stageTabs .stage-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentStage = tab.dataset.stage;
+        renderChecklist();
+      });
+    });
+
+    document.getElementById("resetChecklist").addEventListener("click", () => {
+      checkedSet.clear();
+      localStorage.removeItem(STORAGE_KEY);
+      renderChecklist();
+    });
+    renderChecklist();
+
+    // 3. 모션그래픽 MP4 챕터 점프 및 재생 동기화
+    const video = document.getElementById("motionVideo");
+    const chapterBtns = document.querySelectorAll(".chapter-btn");
+
+    chapterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = parseFloat(btn.dataset.time);
+        const seekAndPlay = () => {
+          video.currentTime = t;
+          video.play().catch(() => {});
+        };
+        if (video.readyState >= 1) {
+          seekAndPlay();
+        } else {
+          video.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+          video.load();
+        }
+        chapterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    video.addEventListener("timeupdate", () => {
+      const ct = video.currentTime;
+      let activeBtn = chapterBtns[0];
+      chapterBtns.forEach(btn => {
+        if (ct >= parseFloat(btn.dataset.time)) activeBtn = btn;
+      });
+      chapterBtns.forEach(b => b.classList.remove("active"));
+      activeBtn.classList.add("active");
+    });
+  </script>
+</body>
+</html>
